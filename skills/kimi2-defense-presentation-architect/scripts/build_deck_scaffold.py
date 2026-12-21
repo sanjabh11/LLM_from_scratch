@@ -22,7 +22,7 @@ DEFAULT_ANNOTATIONS = [
     "Practitioner pro tip",
     "Historical context",
     "Debugging guidance",
-    "Related concept cross-reference",
+    "Debugging + related concept cross-reference",
 ]
 
 
@@ -54,18 +54,24 @@ def cycle_topics(topics: list[str], count: int, fallback_prefix: str) -> list[st
     return out
 
 
-def concept_block(slide_number: int, topic: str) -> str:
+def concept_block(slide_number: int, topic: str, panel_count: int, callout_count: int) -> str:
+    if panel_count == 5:
+        sections = "Overview | Core Mechanism | Comparison/Failure Modes | Implementation | Impact + Next"
+    else:
+        sections = "Overview | The Concept | How It Works | Implementation | Why It Matters | Complete View | Impact + Next"
+
     lines = [
         f"## Slide {slide_number}: {topic}",
         "- Type: Concept Diagram",
         "- Panel Archetype: Choose one (Central Engine + Satellites | Comparison Storyline | Technical Dissection Grid | Pipeline Macro-Board)",
-        "- Sections: Overview | The Concept | How It Works | Implementation | Why It Matters | Complete View",
-        "- Semantic Color Rules: Keep red=failure, yellow=intermediate, green=fused-success, cyan=data-flow unless overridden by deck-level mapping",
+        f"- Sections ({panel_count} panels): {sections}",
+        "- Semantic Color Rules: Keep red=failure, cyan=intermediate prediction, green=fused-success, blue/indigo=data-flow unless overridden by deck-level mapping",
+        "- Palette Direction: Mid-darker blueprint only (no sand/yellowish/pinkish theme)",
         "- Beginner's Corner: Required",
         "- Wise Owl (Lower-Right): Required",
         "- Extended Annotations:",
     ]
-    for idx, annotation in enumerate(DEFAULT_ANNOTATIONS, start=1):
+    for idx, annotation in enumerate(DEFAULT_ANNOTATIONS[:callout_count], start=1):
         lines.append(f"  {idx}. {annotation}")
     return "\n".join(lines)
 
@@ -88,6 +94,7 @@ def mcq_block(slide_number: int, label: str) -> str:
             "- Participant Visible: Question stem + options A/B/C/D only",
             "- Answer Visibility Rule: Correct answer must NOT appear on participant slide",
             "- Instructor Control: Use collapsed dropdown labeled `Instructor Answer (Hidden During Presentation)`",
+            "- Prohibited: visible `ANSWER KEY` block in participant slide body",
             "",
             "### MCQ Template",
             "Question: [Insert question]",
@@ -131,6 +138,20 @@ def main() -> None:
         default="",
         help="Comma-separated slide numbers to reserve as MCQ slides (for example: 13,14,28,29)",
     )
+    parser.add_argument(
+        "--concept-panels",
+        type=int,
+        default=5,
+        choices=[5, 7],
+        help="Number of concept panels (default: 5 for beginner-first flow)",
+    )
+    parser.add_argument(
+        "--concept-callouts",
+        type=int,
+        default=12,
+        choices=[8, 9, 10, 11, 12],
+        help="Number of concept callouts (default: 12)",
+    )
 
     args = parser.parse_args()
 
@@ -152,7 +173,7 @@ def main() -> None:
         if slide in mcq_slides:
             parts.append("\n" + mcq_block(slide, f"Session A Knowledge Check {slide}"))
         else:
-            parts.append("\n" + concept_block(slide, topic))
+            parts.append("\n" + concept_block(slide, topic, args.concept_panels, args.concept_callouts))
         slide += 1
 
     parts.append("\n" + recap_block(15, "Session A Recap"))
@@ -162,7 +183,7 @@ def main() -> None:
         if slide in mcq_slides:
             parts.append("\n" + mcq_block(slide, f"Session B Knowledge Check {slide}"))
         else:
-            parts.append("\n" + concept_block(slide, topic))
+            parts.append("\n" + concept_block(slide, topic, args.concept_panels, args.concept_callouts))
         slide += 1
 
     parts.append("\n" + recap_block(30, "Final Recap and Key Takeaways"))

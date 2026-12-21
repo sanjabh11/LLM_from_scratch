@@ -1,0 +1,4 @@
+interface:
+  display_name: "CEIP LinkedIn Outreach Draft Generator"
+  short_description: "Generate compliant CEIP LinkedIn outreach draft batches"
+  default_prompt: "Run CEIP outreach batch generation with compliance checks and ranked A/B drafts."

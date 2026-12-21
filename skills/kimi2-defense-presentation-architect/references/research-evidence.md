@@ -63,11 +63,53 @@ Observed evidence:
 - Large text may use `3:1`.
 
 Design implications:
-- Require dark text on light backgrounds for all instructional text.
+- Require high contrast text/background pairs in any theme mode.
 - Validate palette pairs before finalizing color rules.
 - Reserve low-contrast accents for decoration only, never body copy.
 
-## 4) Defense AI Governance and Responsible Use
+Additional source: [Google Material Design - Dark theme](https://m2.material.io/design/color/dark-theme.html)
+
+Observed evidence:
+- Recommends dark gray surfaces over pure black for readability and visual comfort.
+- Encourages restrained accent usage to avoid visual noise.
+
+Design implications:
+- Prefer mid-darker navy/graphite surfaces instead of ultra-black backgrounds.
+- Keep accents restrained and semantically assigned rather than decorative.
+
+## 4) Cognitive Load and Beginner-Focused Density
+
+Source: [Sweller 1988: Cognitive Load During Problem Solving](https://www.sciencedirect.com/science/article/pii/0361476X88900231)
+
+Observed evidence:
+- Working-memory overload reduces learning effectiveness.
+- Instructional designs that reduce unnecessary search load improve learning outcomes.
+
+Design implications:
+- Avoid overpacking each slide with too many simultaneous mandatory blocks.
+- Use chunked panel structures with clear progression.
+
+Additional source: [Mayer and Fiorella 2014 review](https://www.cambridge.org/core/books/abs/cambridge-handbook-of-multimedia-learning/principles-for-reducing-extraneous-processing-in-multimedia-learning-coherence-signaling-redundancy-spatial-contiguity-and-temporal-contiguity-principles/6A6A5C8A95D9352F88A3C79C5D317184)
+
+Observed evidence:
+- Reducing extraneous processing (coherence/signaling/contiguity) improves learning.
+
+Design implications:
+- Prefer 5-panel beginner-first concept structures and use 7-panel only when complexity justifies it.
+- Keep concept callouts focused (about 12) for novice readability.
+
+## 5) Citation Reliability and Hallucination Risk
+
+Source: [Scientific Reports 2024: Hallucination rates and reference accuracy in chatbots](https://www.nature.com/articles/s41598-024-78663-1)
+
+Observed evidence:
+- LLMs can produce convincing but incorrect references and bibliographic details.
+
+Design implications:
+- Do not require paper citation on every concept slide.
+- Include citations only when verified during the research pass.
+
+## 6) Defense AI Governance and Responsible Use
 
 Source: [DoD adopts 5 AI ethics principles](https://www.defense.gov/News/Releases/Release/Article/2094085/dod-adopts-5-principles-of-artificial-intelligence-ethics/)
 
@@ -108,11 +150,14 @@ Design implications:
 - Frame defense use cases with interoperability and TEVV cues.
 - Avoid purely performance-centric narratives without governance context.
 
-## 5) Consolidated Design Rules
+## 7) Consolidated Design Rules
 
 Apply these non-negotiable rules:
 - Prefer clarity over ornamental complexity.
 - Use signaling and contiguity on all concept diagrams.
 - Enforce accessibility contrast thresholds.
+- Default to mid-darker palettes for technical decks when requested by user style.
+- Default to 5-panel concept layout with ~12 callouts for beginner-first learning.
 - Tie every major concept to defense governance and risk controls.
+- Use citations only when source verification is complete.
 - Keep beginner comprehension explicit without diluting technical rigor.

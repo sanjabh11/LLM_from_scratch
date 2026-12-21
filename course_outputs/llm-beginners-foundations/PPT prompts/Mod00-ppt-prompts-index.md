@@ -22,6 +22,7 @@
 
 ## Governance/QA Documents
 - Mod00-alignment-manifest-v1.md
+- Mod00-single-source-of-truth-mapping-v1.md
 - Mod00-repo-coverage-v2-patch-plan.md
 - Mod00-repo-coverage-v2-alignment-matrix.md
 - Mod00-repo-coverage-v2-status.md
@@ -30,4 +31,5 @@
 - Mod00-expanded-source-links.md
 
 ## Accuracy Note
-- Expanded source drafts are linked in `Mod00-expanded-source-links.md` and maintained under `/Users/sanjayb/drdo/LLM/Building LLM`.
+- Canonical naming authority is defined in `Mod00-single-source-of-truth-mapping-v1.md`.
+- External legacy drafts under `/Users/sanjayb/drdo/LLM/Building LLM/Final_prompts` are reference-only.

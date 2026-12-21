@@ -14,9 +14,9 @@
 - Residual uncovered assets in v2 target list: **0**
 
 ## Deliverables Produced
-- `next-2-hours-addon-a-productization-ui-deck-prompts-v1.md`
-- `next-2-hours-addon-b-data-engineering-deck-prompts-v1.md`
-- `next-2-hours-addon-c-reliability-engineering-deck-prompts-v1.md`
+- `Mod13-addon-a-productization-ui-deck-prompts-v1.md`
+- `Mod14-addon-b-data-engineering-deck-prompts-v1.md`
+- `Mod15-addon-c-reliability-engineering-deck-prompts-v1.md`
 - `hour25-ui-productization-animation.py`
 - `hour26-inference-ui-feedback-loop-animation.py`
 - `hour27-dataset-generation-loop-animation.py`

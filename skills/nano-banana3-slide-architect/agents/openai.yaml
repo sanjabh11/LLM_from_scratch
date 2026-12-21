@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nano Banana 3 Slide Architect"
+  short_description: "Design and validate deep-research slide prompt systems"
+  default_prompt: "Use $nano-banana3-slide-architect to create a 30-slide, model-optimized technical deck prompt with quality gates and citations."

@@ -30,6 +30,7 @@ Use this template before generating final deck prompts.
 - Prompt architecture strategy:
 - Visual mode strategy (Executive Light vs Mission Blueprint Dark):
 - Semantic color coding strategy:
+- Panel count strategy (5-panel default vs justified 7-panel override):
 - Slide taxonomy changes:
 - Panel archetype mapping per slide category:
 - Annotation schema upgrades:
@@ -37,6 +38,7 @@ Use this template before generating final deck prompts.
 - Code explanation lane upgrades:
 - MCQ assessment control upgrades (hidden answer handling):
 - Wise Owl lower-right module upgrades:
+- Citation verification strategy (no mandatory unverified paper callouts):
 - Defense use-case mapping upgrades:
 - Accessibility and contrast upgrades:
 - Safety/governance upgrades:

@@ -21,6 +21,7 @@ Pass criteria:
 - Slide templates are consistent.
 - Output schema is explicit.
 - No hidden dependencies on unstated assumptions.
+- Semantic color meaning is fixed deck-wide and not rotated per slide.
 
 ## Gate 4: Pedagogy
 
@@ -43,6 +44,7 @@ Pass criteria:
 - Semantic colors are explicitly declared once.
 - Meaning is consistent slide-to-slide (for example: red is always failure/risk, green is always fused success).
 - Colors are not reused decoratively in ways that conflict with semantics.
+- Visual palette stays in mid-darker ranges for this style family; sand/yellowish/pinkish palettes are excluded.
 
 ## Gate 7: Defense Relevance
 
@@ -54,7 +56,7 @@ Pass criteria:
 ## Gate 8: Annotation Quality
 
 Pass criteria:
-- Concept slides include 12-15 annotations.
+- Concept slides include 12 annotations by default (or 8-12 where user requests lighter density).
 - Annotations include practical implementation and debugging guidance.
 - Civilian + defense examples included.
 
@@ -77,13 +79,15 @@ Pass criteria:
 - Title and agenda present.
 - Session A and Session B concept coverage complete.
 - Recaps included at section and deck end.
+- Concept slides use 5-panel architecture by default; 7-panel only when explicitly justified as complexity override.
 
 ## Gate 12: MCQ Answer Secrecy (When MCQ Used)
 
 Pass criteria:
 - Correct answer is not visible in participant slide body.
 - Correct answer exists in collapsed presenter-only dropdown or presenter notes.
-- Dropdown label clearly indicates hidden instructor content.
+- Dropdown label is exactly `Instructor Answer (Hidden During Presentation)`.
+- No visible `ANSWER KEY` section appears in participant slide canvas.
 
 ## Gate 13: Prohibited Content
 
@@ -93,6 +97,7 @@ Pass criteria:
 - No dark-theme or neon instructions.
 - No footer/version/control clutter.
 - No visible answer keys on MCQ participant view.
+- No mandatory unverified citation placeholders in concept callouts.
 
 ## Scoring Rubric (Optional)
 

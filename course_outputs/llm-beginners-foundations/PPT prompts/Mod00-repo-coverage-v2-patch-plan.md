@@ -31,7 +31,7 @@ Convert model outputs into student-demoable mini products.
 - `ch07/06_user_interface/app.py`
 
 ### New artifacts to produce
-- `next-2-hours-addon-a-productization-ui-deck-prompts-v1.md`
+- `Mod13-addon-a-productization-ui-deck-prompts-v1.md`
 - `hour25-ui-productization-animation.py`
 - `hour26-inference-ui-feedback-loop-animation.py`
 
@@ -60,7 +60,7 @@ Teach learners how to expand/improve training data quality beyond base chapter d
 - `ch06/03_bonus_imdb-classification/download_prepare_dataset.py`
 
 ### New artifacts to produce
-- `next-2-hours-addon-b-data-engineering-deck-prompts-v1.md`
+- `Mod14-addon-b-data-engineering-deck-prompts-v1.md`
 - `hour27-dataset-generation-loop-animation.py`
 - `hour28-tokenizer-extension-impact-animation.py`
 
@@ -101,7 +101,7 @@ Close testing, reproducibility, helper-script, and package-bridge gaps so studen
 - package bridge references in `pkg/` (read-only mapping, not full deep-dive)
 
 ### New artifacts to produce
-- `next-2-hours-addon-c-reliability-engineering-deck-prompts-v1.md`
+- `Mod15-addon-c-reliability-engineering-deck-prompts-v1.md`
 - `hour29-reproducibility-gates-animation.py`
 - `hour30-test-to-release-pipeline-animation.py`
 

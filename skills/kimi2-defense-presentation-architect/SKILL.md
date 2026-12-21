@@ -20,7 +20,7 @@ Collect these fields before drafting the deck. Ask only for missing fields.
 | Audience level | Required | Mixed novice-to-practitioner |
 | Deck length | Optional | 30 slides |
 | Session split | Optional | Session A/B split (14 concept slides + 2 recaps + title + agenda) |
-| Visual mode | Optional | Auto-select from user references (Executive Light or Mission Blueprint Dark) |
+| Visual mode | Optional | Mission Blueprint Mid-Dark (default) |
 | Classification context | Optional | Unclassified training-safe content |
 | Delivery mode | Optional | Instructor-led with code walkthroughs |
 | Tooling context | Optional | Prompt-only outputs |
@@ -31,7 +31,7 @@ If topic is missing, stop and ask first.
 
 1. Extract reference deck DNA.
 If the user provides deck images/slides, extract and store:
-- Color semantics (for example: red=failure, yellow=prediction, green=fused success, cyan=data flow).
+- Color semantics (for example: red=failure, cyan=prediction, green=fused success, blue=data flow).
 - Panel archetypes (for example: central engine + satellite panels, pipeline board, code left/explanation right).
 - Detail density pattern (macro panels + micro callouts).
 - Bottom-row pedagogy modules (Beginner's Corner + Wise Owl lower-right).
@@ -105,6 +105,9 @@ Do not finalize until all critical gates pass.
 - Preserve semantic color consistency across slides once a palette is selected.
 - Keep the Wise Owl module in the lower-right region on every slide, not optional.
 - For MCQ slides, keep correct answers hidden in presenter-only collapsed dropdown controls (or presenter notes if dropdown is unsupported).
+- Use 5-panel concept slides by default for beginner delivery; use 7 panels only for justified high-complexity topics.
+- Keep concept callouts at 12 by default unless the user explicitly requests heavier annotation density.
+- Do not force paper citations on every concept slide; include citations only when verified.
 
 ## Defense Safety Rules
 
@@ -149,3 +152,4 @@ Use the scaffold as a draft skeleton, then enrich each slide with the prompt tem
 - Use `references/improvement-plan-template.md` for mandatory plan structure.
 - Use `references/prompt-system.md` for reusable prompt templates and style contracts.
 - Use `references/quality-gates.md` for final validation.
+- Use `references/gem-v5-revised.md` when user requests a full revised GEM instruction set.

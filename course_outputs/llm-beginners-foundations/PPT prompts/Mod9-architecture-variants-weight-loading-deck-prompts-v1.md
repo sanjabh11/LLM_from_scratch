@@ -8,22 +8,34 @@
 - Keep wording beginner-friendly while technically precise.
 - Add one wisdom box to every slide.
 
-## Slide 1: Title - Beyond GPT-2: Variants and Loading Strategies
+## Global Visual Direction (Apply to every prompt)
 
-Prompt:
+- Render in cinematic isometric style with soft depth-of-field and clean studio lighting.
+- Keep white/grey surfaces matte, reserve Navy `#1A365D` for structure and Gold `#C9A227` for emphasis.
+- Use subtle glassmorphism cards for callouts and beginner boxes; avoid clutter.
+- Maintain consistent iconography across the deck: adapter plugs, tensor blocks, config sheets, tokenizer chips, and validation shields.
+- Keep charts and tables legible at presentation distance with high contrast and generous spacing.
+
+---
+
+### Slide 1: Title - Beyond GPT-2: Variants and Loading Strategies
+
+**Prompt:**
 Create an 8K premium title slide showing one common training shell connected to Llama, Qwen, Gemma, and Olmo variants through weight-loading adapters.
 
-Central Text:
+CONTENT BLOCK:
 - Title: MODULE 9 - ARCHITECTURE VARIANTS + WEIGHT LOADING
 - Subtitle: Portable Model Engineering Across Modern LLM Families
 - Tagline: Shared principles, different internals, safe loading.
 
-Wisdom:
+🦉 Wisdom Box:
 "A model family is portable when interfaces are disciplined."
 
-## Slide 2: Agenda - Two-Hour Flow
+---
 
-Prompt:
+### Slide 2: Agenda - Two-Hour Flow
+
+**Prompt:**
 Create an 8K agenda slide with two-column structure.
 
 Hour 1:
@@ -38,15 +50,17 @@ Hour 2:
 3. Troubleshooting shape/config mismatches
 4. Decision matrix for choosing variant path
 
-Wisdom:
+🦉 Wisdom Box:
 "Compatibility is an engineering outcome, not luck."
 
-## Slide 3: Module Scope and Source Map
+---
 
-Prompt:
+### Slide 3: Module Scope and Source Map
+
+**Prompt:**
 Create an 8K concept slide mapping this module to Ch5 variant folders and notebooks.
 
-Extended Annotations (12):
+CALLOUTS (12):
 1. Alternative loading notebooks in `ch05/02_alternative_weight_loading`.
 2. GPT-to-Llama conversion in `ch05/07_gpt_to_llama`.
 3. Memory-efficient state dict loading in `ch05/08_memory_efficient_weight_loading`.
@@ -60,20 +74,22 @@ Extended Annotations (12):
 11. Benchmark and quality checks remain required after loading.
 12. Related topic: mismatch troubleshooting in Slide 25.
 
-Beginner's Corner:
+📖 Beginner's Corner:
 - What this means: Same high-level pipeline can run with different model families.
 - Why it matters: You can reuse your tooling across architectures.
 - Common mistake: assuming every weight format loads the same way.
 
-Wisdom:
+🦉 Wisdom Box:
 "Portability starts with explicit contracts."
 
-## Slide 4: Weight Loading Strategies - Comparison
+---
 
-Prompt:
+### Slide 4: Weight Loading Strategies - Comparison
+
+**Prompt:**
 Create an 8K concept slide comparing weight-loading paths: converted PyTorch state dict, HF Transformers, and direct safetensors.
 
-Extended Annotations (12):
+CALLOUTS (12):
 1. Strategy choice depends on ecosystem and control needs.
 2. PyTorch state dict path is explicit and transparent.
 3. HF Transformers path offers convenience but abstraction.
@@ -87,20 +103,22 @@ Extended Annotations (12):
 11. Security/IO considerations can drive format choice.
 12. Related topic: memory-efficient load in Slide 6.
 
-Beginner's Corner:
+📖 Beginner's Corner:
 - What this means: Multiple valid ways exist to load pretrained weights.
 - Why it matters: Picking the right path saves time and avoids failures.
 - Common mistake: selecting path without validation plan.
 
-Wisdom:
+🦉 Wisdom Box:
 "Load path decisions are reliability decisions."
 
-## Slide 5: GPT to Llama - What Actually Changes
+---
 
-Prompt:
+### Slide 5: GPT to Llama - What Actually Changes
+
+**Prompt:**
 Create an 8K concept slide showing architectural deltas from GPT baseline to Llama-style blocks.
 
-Extended Annotations (12):
+CALLOUTS (12):
 1. Core transformer principles remain.
 2. Internal components differ (norm styles, attention variants, positional methods).
 3. Conversion is structured refactoring, not full rewrite.
@@ -114,20 +132,22 @@ Extended Annotations (12):
 11. Standalone target reference: `standalone-llama32.ipynb`.
 12. Related topic: interface abstraction in Slide 10.
 
-Beginner's Corner:
+📖 Beginner's Corner:
 - What this means: You adapt known GPT ideas to Llama structure.
 - Why it matters: Builds confidence to handle modern variants.
 - Common mistake: changing too many structural parts at once.
 
-Wisdom:
+🦉 Wisdom Box:
 "Conversion work succeeds when deltas stay explicit."
 
-## Slide 6: Memory-Efficient Loading
+---
 
-Prompt:
+### Slide 6: Memory-Efficient Loading
+
+**Prompt:**
 Create an 8K concept slide showing peak memory reduction during checkpoint loading with efficient state-dict handling.
 
-Extended Annotations (12):
+CALLOUTS (12):
 1. Naive loading can spike memory usage.
 2. Efficient loading stages tensors to reduce peaks.
 3. Critical for large-model practical workflows.
@@ -141,31 +161,35 @@ Extended Annotations (12):
 11. Tradeoff: complexity vs memory savings.
 12. Related topic: troubleshooting in Slide 25.
 
-Beginner's Corner:
+📖 Beginner's Corner:
 - What this means: Smart loading avoids memory crashes.
 - Why it matters: Lets you work with bigger checkpoints safely.
 - Common mistake: loading everything at once on target device.
 
-Wisdom:
+🦉 Wisdom Box:
 "Memory-aware loading is part of model engineering, not an afterthought."
 
-## Slide 7: Animation - Weight Loading Pipeline (Hour 1)
+---
 
-Prompt:
+### Slide 7: Animation - Weight Loading Pipeline (Hour 1)
+
+**Prompt:**
 Create an 8K storyboard slide: checkpoint source -> format adapter -> shape checks -> model assignment -> inference sanity run.
 
-Animation Asset:
+ANIMATION ASSET:
 - `/Users/sanjayb/Documents/New project/course_outputs/llm-beginners-foundations/hour17-weight-loading-pipeline-animation.py`
 
-Wisdom:
+🦉 Wisdom Box:
 "Safe loading is a pipeline, not a single call."
 
-## Slide 8: Interface Contracts Across Variants
+---
 
-Prompt:
+### Slide 8: Interface Contracts Across Variants
+
+**Prompt:**
 Create an 8K concept slide showing shared high-level API: tokenizer -> model.forward -> generate, with variant-specific internals.
 
-Extended Annotations (12):
+CALLOUTS (12):
 1. Shared external interface enables tooling reuse.
 2. Internal attention/FFN/norm implementations may vary.
 3. Config schema must be explicit per family.
@@ -179,20 +203,22 @@ Extended Annotations (12):
 11. Enables consistent training/eval pipelines.
 12. Related topic: decision matrix in Slide 24.
 
-Beginner's Corner:
+📖 Beginner's Corner:
 - What this means: Keep outer workflow same, swap model internals safely.
 - Why it matters: Faster iteration across model families.
 - Common mistake: entangling family-specific code into core loop.
 
-Wisdom:
+🦉 Wisdom Box:
 "Stable interfaces unlock fast experimentation."
 
-## Slide 9: Variant Family Snapshot - Qwen, Gemma, Olmo
+---
 
-Prompt:
+### Slide 9: Variant Family Snapshot - Qwen, Gemma, Olmo
+
+**Prompt:**
 Create an 8K concept slide comparing variant family notebooks and intended use paths.
 
-Extended Annotations (12):
+CALLOUTS (12):
 1. Qwen notebooks include dense and MoE paths.
 2. Gemma notebook includes KV-cache variant path.
 3. Olmo notebook includes 7B/32B and KV-cache path.
@@ -206,20 +232,22 @@ Extended Annotations (12):
 11. Architecture choice should map to deployment constraints.
 12. Related topic: transition notebooks in Slide 29.
 
-Beginner's Corner:
+📖 Beginner's Corner:
 - What this means: Different families are practical alternatives, not just names.
 - Why it matters: You can pick one aligned to your constraints.
 - Common mistake: choosing largest model first.
 
-Wisdom:
+🦉 Wisdom Box:
 "Start small, validate flow, then scale model size."
 
-## Slide 10: Reusing Ch5 Training Pipeline with Variants
+---
 
-Prompt:
+### Slide 10: Reusing Ch5 Training Pipeline with Variants
+
+**Prompt:**
 Create an 8K concept slide showing Ch5 training loop reused with model-class swap.
 
-Extended Annotations (12):
+CALLOUTS (12):
 1. Core training loop can remain mostly unchanged.
 2. Replace model class and config definitions.
 3. Dataloader and loss path usually stay compatible.
@@ -233,20 +261,22 @@ Extended Annotations (12):
 11. Great bridge to future finetuning modules.
 12. Related topic: practical variant run in Slide 22.
 
-Beginner's Corner:
+📖 Beginner's Corner:
 - What this means: Your Ch5 pipeline is reusable with model swaps.
 - Why it matters: Saves rebuild effort for each architecture.
 - Common mistake: rewriting entire pipeline unnecessarily.
 
-Wisdom:
+🦉 Wisdom Box:
 "Good pipelines survive model swaps."
 
-## Slide 11: Validation Stack for Loading and Conversion
+---
 
-Prompt:
+### Slide 11: Validation Stack for Loading and Conversion
+
+**Prompt:**
 Create an 8K concept slide with layered checks: file integrity, shape checks, forward pass, generation sanity, metric baseline.
 
-Extended Annotations (12):
+CALLOUTS (12):
 1. Validate checkpoint file integrity first.
 2. Enforce strict shape matching on assignment.
 3. Run small forward pass before full generation.
@@ -260,20 +290,22 @@ Extended Annotations (12):
 11. Fail-fast checks reduce debugging time.
 12. Related topic: troubleshooting in Slide 26.
 
-Beginner's Corner:
+📖 Beginner's Corner:
 - What this means: Loading isn’t done until behavior is verified.
 - Why it matters: Prevents silent bad model states.
 - Common mistake: skipping post-load sanity tests.
 
-Wisdom:
+🦉 Wisdom Box:
 "A loaded model is only useful when validated end-to-end."
 
-## Slide 12: Risk Areas in Cross-Family Workflows
+---
 
-Prompt:
+### Slide 12: Risk Areas in Cross-Family Workflows
+
+**Prompt:**
 Create an 8K concept slide highlighting top risks: config mismatch, tokenizer mismatch, memory spikes, and unsupported launch assumptions.
 
-Extended Annotations (12):
+CALLOUTS (12):
 1. Config mismatch is top failure source.
 2. Tokenizer mismatch causes quality collapse.
 3. Memory spikes during load are common.
@@ -287,39 +319,45 @@ Extended Annotations (12):
 11. Keep fallback baseline path available.
 12. Related topic: appendix runbook in Slide 28.
 
-Beginner's Corner:
+📖 Beginner's Corner:
 - What this means: Most failures are integration errors, not model theory.
 - Why it matters: Better checks save time.
 - Common mistake: debugging deep math before checking config/tokenizer basics.
 
-Wisdom:
+🦉 Wisdom Box:
 "Integration discipline beats late-stage firefighting."
 
-## Slide 13: Practical Walkthrough - Alternative Loading Notebooks
+---
 
-Prompt:
+### Slide 13: Practical Walkthrough - Alternative Loading Notebooks
+
+**Prompt:**
 Create an 8K practical slide with run checklist for the three alternative loading notebooks and comparison output table.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-LAB-01 | Asset: ch05/02_alternative_weight_loading/weight-loading-pytorch.ipynb; ch05/02_alternative_weight_loading/weight-loading-hf-transformers.ipynb; ch05/02_alternative_weight_loading/weight-loading-hf-safetensors.ipynb | Objective: execute and compare three loading paths for correctness and operational tradeoffs | Pre-req: CH5-LAB-04]`
 
-Wisdom:
+🦉 Wisdom Box:
 "Compare loading paths under the same validation criteria."
 
-## Slide 14: Hands-on Appendix A - Hour 1 Loading Checklist
+---
 
-Prompt:
+### Slide 14: Hands-on Appendix A - Hour 1 Loading Checklist
+
+**Prompt:**
 Create an 8K appendix slide listing mandatory checks: config file, tokenizer, memory profile, first prompt output.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-LAB-APP-A | Asset: ch05/02_alternative_weight_loading/README.md; ch05/08_memory_efficient_weight_loading/memory-efficient-state-dict.ipynb | Objective: verify safe loading checklist before variant conversion work | Pre-req: M9-LAB-01]`
 
-Wisdom:
+🦉 Wisdom Box:
 "A checklist prevents repeating known loading failures."
 
-## Slide 15: Code Bridge A - Safe Weight Assignment Pattern
+---
 
-Prompt:
+### Slide 15: Code Bridge A - Safe Weight Assignment Pattern
+
+**Prompt:**
 Create an 8K code demonstration slide.
 
 LEFT (60%) - CODE (tight excerpt):
@@ -330,18 +368,20 @@ LEFT (60%) - CODE (tight excerpt):
 RIGHT (40%) - FLOW:
 - source tensors -> validated mapping -> model modules.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-CODE-01 | Asset: ch05/01_main-chapter-code/gpt_generate.py; ch05/08_memory_efficient_weight_loading/memory-efficient-state-dict.ipynb | Objective: explain robust weight-assignment pattern with memory-aware safeguards | Pre-req: M9-LAB-APP-A]`
 
-Wisdom:
+🦉 Wisdom Box:
 "Explicit mapping code is easier to debug than opaque magic."
 
-## Slide 16: Transition - From GPT Baseline to Llama Family
+---
 
-Prompt:
+### Slide 16: Transition - From GPT Baseline to Llama Family
+
+**Prompt:**
 Create an 8K concept slide with staged conversion map and checkpoint milestones.
 
-Extended Annotations (12):
+CALLOUTS (12):
 1. Start from trusted GPT baseline code.
 2. Apply conversion steps incrementally.
 3. Validate after each structural change.
@@ -355,97 +395,113 @@ Extended Annotations (12):
 11. Standalone notebook serves as reference target.
 12. Related topic: practical conversion run in Slide 17.
 
-Beginner's Corner:
+📖 Beginner's Corner:
 - What this means: Convert in small safe steps.
 - Why it matters: Easier to find exactly where issues start.
 - Common mistake: one-shot conversion.
 
-Wisdom:
+🦉 Wisdom Box:
 "Small validated steps outperform large uncertain leaps."
 
-## Slide 17: Practical - GPT to Llama2 Conversion Notebook
+---
 
-Prompt:
+### Slide 17: Practical - GPT to Llama2 Conversion Notebook
+
+**Prompt:**
 Create an 8K practical slide with milestone cells and expected checkpoints.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-LAB-02 | Asset: ch05/07_gpt_to_llama/converting-gpt-to-llama2.ipynb | Objective: execute staged GPT-to-Llama2 conversion and validate intermediate outputs | Pre-req: M9-LAB-APP-A]`
 
-Wisdom:
+🦉 Wisdom Box:
 "Milestone checks turn conversion into an auditable process."
 
-## Slide 18: Practical - Llama2 to Llama3/3.2 Extension
+---
 
-Prompt:
+### Slide 18: Practical - Llama2 to Llama3/3.2 Extension
+
+**Prompt:**
 Create an 8K practical slide for extension path and config-update checkpoints.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-LAB-03 | Asset: ch05/07_gpt_to_llama/converting-llama2-to-llama3.ipynb; ch05/07_gpt_to_llama/standalone-llama32.ipynb | Objective: extend conversion to Llama3/3.2 and verify generation outputs | Pre-req: M9-LAB-02]`
 
-Wisdom:
+🦉 Wisdom Box:
 "Extensions are safer when base conversion is proven first."
 
-## Slide 19: Animation - Variant Family Swap Flow (Hour 2)
+---
 
-Prompt:
+### Slide 19: Animation - Variant Family Swap Flow (Hour 2)
+
+**Prompt:**
 Create an 8K storyboard slide for model-family swap flow: select family -> load weights -> tokenizer bind -> run shared generation harness.
 
-Animation Asset:
+ANIMATION ASSET:
 - `/Users/sanjayb/Documents/New project/course_outputs/llm-beginners-foundations/hour18-variant-family-swap-animation.py`
 
-Wisdom:
+🦉 Wisdom Box:
 "Family swaps should preserve workflow clarity."
 
-## Slide 20: Practical - Qwen Standalone Path
+---
 
-Prompt:
+### Slide 20: Practical - Qwen Standalone Path
+
+**Prompt:**
 Create an 8K practical slide with checklist for dense and MoE Qwen notebooks plus KV-cache variant.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-LAB-04 | Asset: ch05/11_qwen3/standalone-qwen3.ipynb; ch05/11_qwen3/standalone-qwen3-plus-kvcache.ipynb; ch05/11_qwen3/standalone-qwen3-moe.ipynb; ch05/11_qwen3/standalone-qwen3-moe-plus-kvcache.ipynb | Objective: run and compare Qwen variant pathways under shared prompt checks | Pre-req: M9-LAB-03]`
 
-Wisdom:
+🦉 Wisdom Box:
 "One family can include multiple deployment-relevant variants."
 
-## Slide 21: Practical - Gemma Path and KV Cache Variant
+---
 
-Prompt:
+### Slide 21: Practical - Gemma Path and KV Cache Variant
+
+**Prompt:**
 Create an 8K practical slide for Gemma base vs KV-cache notebook route and metric capture.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-LAB-05 | Asset: ch05/12_gemma3/standalone-gemma3.ipynb; ch05/12_gemma3/standalone-gemma3-plus-kvcache.ipynb | Objective: evaluate Gemma regular vs KV-cache pathways for throughput and memory behavior | Pre-req: M9-LAB-03]`
 
-Wisdom:
+🦉 Wisdom Box:
 "Variant comparisons need equal prompts and decode settings."
 
-## Slide 22: Practical - Olmo Path and KV Cache Variant
+---
 
-Prompt:
+### Slide 22: Practical - Olmo Path and KV Cache Variant
+
+**Prompt:**
 Create an 8K practical slide for Olmo standalone and KV-cache notebooks with scale-awareness guidance.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-LAB-06 | Asset: ch05/13_olmo3/standalone-olmo3.ipynb; ch05/13_olmo3/standalone-olmo3-plus-kv-cache.ipynb | Objective: execute Olmo variant path and document config/resource constraints | Pre-req: M9-LAB-03]`
 
-Wisdom:
+🦉 Wisdom Box:
 "Scale-aware planning prevents unnecessary runtime failures."
 
-## Slide 23: Practical - Ch5 with Other LLMs Bridge
+---
 
-Prompt:
+### Slide 23: Practical - Ch5 with Other LLMs Bridge
+
+**Prompt:**
 Create an 8K practical slide mapping shared Chapter-5 training/eval tasks to Llama and Qwen bridge notebooks.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-LAB-07 | Asset: ch05/14_ch05_with_other_llms/ch05-llama32.ipynb; ch05/14_ch05_with_other_llms/ch05-qwen3.ipynb | Objective: run Chapter-5-style workflow with non-GPT model substitutions | Pre-req: M9-LAB-04]`
 
-Wisdom:
+🦉 Wisdom Box:
 "Bridge notebooks prove pipeline portability in practice."
 
-## Slide 24: Decision Matrix - Choosing Variant Path
+---
 
-Prompt:
+### Slide 24: Decision Matrix - Choosing Variant Path
+
+**Prompt:**
 Create an 8K concept slide with matrix: objective, hardware budget, memory ceiling, required latency, and recommended family/path.
 
-Extended Annotations (12):
+CALLOUTS (12):
 1. Choose by constraints first, preference second.
 2. Start with smallest viable family/model.
 3. Use memory-efficient loading for constrained hardware.
@@ -459,39 +515,45 @@ Extended Annotations (12):
 11. Revisit choice after Module 10/11 finetuning needs.
 12. Related topic: troubleshooting in Slides 25-26.
 
-Beginner's Corner:
+📖 Beginner's Corner:
 - What this means: Pick model path based on real constraints.
 - Why it matters: Prevents expensive dead-ends.
 - Common mistake: choosing by hype instead of fit.
 
-Wisdom:
+🦉 Wisdom Box:
 "Right model choice is context-dependent engineering."
 
-## Slide 25: Practical - Common Mismatch Failures
+---
 
-Prompt:
+### Slide 25: Practical - Common Mismatch Failures
+
+**Prompt:**
 Create an 8K practical troubleshooting slide covering shape mismatch, tokenizer mismatch, dtype/device mismatch, and file-format mismatch.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-LAB-08 | Asset: ch05/02_alternative_weight_loading/README.md; ch05/07_gpt_to_llama/tests/tests_rope_and_parts.py; ch05/11_qwen3/tests/test_qwen3_nb.py; ch05/12_gemma3/tests/test_gemma3_nb.py; ch05/13_olmo3/tests/test_olmo3_nb.py | Objective: diagnose and recover from top cross-family loading and execution failures | Pre-req: M9-LAB-07]`
 
-Wisdom:
+🦉 Wisdom Box:
 "Most variant failures are contract mismatches, not mysterious bugs."
 
-## Slide 26: Troubleshooting - Reproducible Variant Validation
+---
 
-Prompt:
+### Slide 26: Troubleshooting - Reproducible Variant Validation
+
+**Prompt:**
 Create an 8K troubleshooting slide with minimal smoke-suite template for each family.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-LAB-09 | Asset: ch05/07_gpt_to_llama/tests/test_llama32_nb.py; ch05/11_qwen3/tests/test_qwen3_kvcache_nb.py; ch05/12_gemma3/tests/test_gemma3_kv_nb.py; ch05/13_olmo3/tests/test_olmo3_kvcache_nb.py | Objective: establish reproducible smoke-test protocol for family-specific paths | Pre-req: M9-LAB-08]`
 
-Wisdom:
+🦉 Wisdom Box:
 "Cross-family confidence comes from repeatable smoke tests."
 
-## Slide 27: Code Bridge B - Family Adapter Pattern
+---
 
-Prompt:
+### Slide 27: Code Bridge B - Family Adapter Pattern
+
+**Prompt:**
 Create an 8K code demonstration slide.
 
 LEFT (60%) - CODE (tight excerpt):
@@ -502,40 +564,46 @@ LEFT (60%) - CODE (tight excerpt):
 RIGHT (40%) - FLOW:
 - same outer workflow, family-specific adapter internals.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-CODE-02 | Asset: ch05/14_ch05_with_other_llms/ch05-llama32.ipynb; ch05/14_ch05_with_other_llms/ch05-qwen3.ipynb | Objective: explain adapter-style pattern for switching model families under one workflow | Pre-req: M9-LAB-09]`
 
-Wisdom:
+🦉 Wisdom Box:
 "Adapter patterns reduce duplicate integration code."
 
-## Slide 28: Hands-on Appendix B - End-to-End Module 9 Runbook
+---
 
-Prompt:
+### Slide 28: Hands-on Appendix B - End-to-End Module 9 Runbook
+
+**Prompt:**
 Create an 8K appendix slide with exact run order from loading strategies -> conversion -> family standalones -> bridge notebooks.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-LAB-APP-B | Asset: ch05/02_alternative_weight_loading/weight-loading-pytorch.ipynb; ch05/07_gpt_to_llama/converting-gpt-to-llama2.ipynb; ch05/07_gpt_to_llama/converting-llama2-to-llama3.ipynb; ch05/08_memory_efficient_weight_loading/memory-efficient-state-dict.ipynb; ch05/11_qwen3/standalone-qwen3.ipynb; ch05/12_gemma3/standalone-gemma3.ipynb; ch05/13_olmo3/standalone-olmo3.ipynb; ch05/14_ch05_with_other_llms/ch05-llama32.ipynb; ch05/14_ch05_with_other_llms/ch05-qwen3.ipynb | Objective: execute full Module-9 portability workflow with validation checkpoints | Pre-req: M9-LAB-01..09]`
 
-Wisdom:
+🦉 Wisdom Box:
 "Runbooks turn complexity into repeatable execution."
 
-## Slide 29: Hands-on Appendix C - Transition to Module 10 (Ch6)
+---
 
-Prompt:
+### Slide 29: Hands-on Appendix C - Transition to Module 10 (Ch6)
+
+**Prompt:**
 Create an 8K appendix slide defining artifacts needed before classification finetuning module.
 
-Hands-on Anchor:
+HANDS-ON ANCHOR:
 `[Hands-on Anchor: M9-LAB-APP-C | Asset: ch06/01_main-chapter-code/ch06.ipynb; ch06/01_main-chapter-code/gpt_class_finetune.py | Objective: prepare variant-ready checkpoints and tokenizer selections for Ch6 classification finetuning | Pre-req: M9-LAB-APP-B]`
 
-Wisdom:
+🦉 Wisdom Box:
 "Finetuning quality starts with a clean, validated base model path."
 
-## Slide 30: Session Takeaway - What Learners Can Do Now
+---
 
-Prompt:
+### Slide 30: Session Takeaway - What Learners Can Do Now
+
+**Prompt:**
 Create an 8K recap slide with milestone journey and six outcomes.
 
-Key Takeaways:
+KEY TAKEAWAYS:
 1. Compare and execute multiple weight-loading strategies safely.
 2. Apply staged GPT-to-Llama conversion with validation checkpoints.
 3. Use memory-efficient loading to avoid checkpoint OOM issues.
@@ -543,7 +611,7 @@ Key Takeaways:
 5. Build adapter-style pipelines for model-family portability.
 6. Prepare validated artifacts for Ch6 finetuning workflows.
 
-What You Can Now Do:
+WHAT YOU CAN NOW DO:
 - Move between major LLM families without rebuilding tooling.
 - Validate load/conversion correctness with reproducible checks.
 - Select family paths based on constraints and goals.
@@ -552,5 +620,5 @@ What You Can Now Do:
 Next:
 Module 10 - Classification finetuning (Ch6).
 
-Wisdom:
+🦉 Wisdom Box:
 "Portability plus validation is how teams scale LLM engineering."

@@ -18,14 +18,15 @@ Design implication:
 
 Adopt fixed color semantics once chosen for a deck:
 - `Green`: fused/optimal path, robust outcome, successful integration.
-- `Yellow/Amber`: prediction/estimation/intermediate correction layer.
+- `Cyan/Teal`: prediction/estimation/intermediate correction layer.
 - `Red`: failure mode, drift, gaps, degradation, single-point weakness.
-- `Cyan/Teal`: primary data flow, sensor inputs, technical wiring.
-- `Orange`: preprocessing/transformation stage or emphasis transitions.
+- `Blue/Indigo`: primary data flow, sensor inputs, technical wiring.
+- `Emerald`: preprocessing/transformation stage or emphasis transitions.
 - `White/Light Gray`: neutral labels and body text.
 
 Rule:
-- Do not reuse red/green/yellow arbitrarily for decoration. Keep semantics stable across all slides.
+- Do not reuse semantic colors arbitrarily for decoration. Keep semantics stable across all slides.
+- Keep backgrounds and surfaces in mid-darker navy/graphite ranges; avoid sand/yellowish/pinkish palette families.
 
 ## 3) Panel Archetypes
 
@@ -57,13 +58,14 @@ Rule:
 ## 4) Detail Density and Annotation Style
 
 Observed pattern:
-- Macro structure: 4-7 major panels per slide.
-- Micro structure: 10-15 annotations/callouts.
+- Macro structure: 5 major panels for beginner-first concept slides.
+- Micro structure: 8-12 annotations/callouts.
 - Every callout is directional, short, and tied to a visual anchor.
 
 Rule:
 - Keep lines concise but specific. Prefer one idea per callout.
 - Mix conceptual, operational, and error-mode annotations.
+- Upgrade to 7 panels only when the topic complexity cannot be simplified without losing core correctness.
 
 ## 5) Beginner's Corner Pattern
 
